@@ -1,0 +1,48 @@
+# PixGuard — arquivo de configuração
+# Segredos via variáveis de ambiente: ${NOME} ou ${NOME:-valor_padrao}
+
+settings:
+  interval_minutes: 10        # de quanto em quanto tempo verificar (modo monitor)
+  mode: browser               # browser (recomendado, executa o JavaScript) ou static
+  timeout: 25
+  verify_tls: true
+  database: pixguard.db       # histórico, linha de base e controle de alertas
+  reports_dir: reports        # relatórios HTML/JSON de cada varredura
+  min_alert_severity: HIGH    # INFO | LOW | MEDIUM | HIGH | CRITICAL
+  realert_hours: 6            # não repete o mesmo alerta antes desse prazo
+  resolve_dynamic: true       # consulta a URL do Pix dinâmico (só em PSPs autorizados)
+
+alerts:
+  telegram:
+    bot_token: ${PIXGUARD_TELEGRAM_TOKEN}
+    chat_id: ${PIXGUARD_TELEGRAM_CHAT}
+  # email:
+  #   smtp_host: smtp.gmail.com
+  #   smtp_port: 587
+  #   username: ${PIXGUARD_SMTP_USER}
+  #   password: ${PIXGUARD_SMTP_PASS}    # no Gmail use "senha de app"
+  #   from: alertas@sualoja.com.br
+  #   to: [dono@sualoja.com.br]
+  # webhook:
+  #   url: ${PIXGUARD_WEBHOOK_URL}
+  #   format: discord                     # discord | slack | generic
+
+stores:
+  - name: Minha Loja
+    url: https://www.minhaloja.com.br/checkout/pix-exemplo
+    # mode: static                        # sobrescreve o modo global
+    # steps:                              # passos até a tela do Pix, se necessário
+    #   - click: "#metodo-pix"
+    #   - wait_for: "img.qrcode-pix"
+    expected:
+      keys:                               # chaves Pix AUTORIZADAS da loja
+        - "12345678000195"
+      merchant_names: ["MINHA LOJA LTDA"]
+      cities: ["ITUMBIARA"]
+      allowed_psp_domains: []             # p/ Pix dinâmico, ex.: [pix.santander.com.br, qrpix.bradesco.com.br]
+      require_pix: true
+    scripts:
+      allowed_domains:                    # terceiros legítimos usados no checkout
+        - www.googletagmanager.com
+        - www.google-analytics.com
+      track_inline: true

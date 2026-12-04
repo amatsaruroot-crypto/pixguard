@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pixguard"
+version = "1.0.0"
+description = "Detecta QR Code / Pix Copia e Cola adulterado por malware em lojas online brasileiras."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mr. Robot (Pedro Reis)" }]
+requires-python = ">=3.10"
+keywords = ["pix", "brcode", "qrcode", "skimmer", "magecart", "ciberseguranca", "ecommerce", "monitoring"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Natural Language :: Portuguese (Brazilian)",
+  "Environment :: Console",
+]
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "lxml>=4.9",
+  "PyYAML>=6.0",
+  "click>=8.1",
+  "Jinja2>=3.1",
+  "opencv-python-headless>=4.8",
+  "numpy>=1.24",
+  "PyJWT[crypto]>=2.8",
+  "playwright>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+pixguard = "pixguard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amatsaruroot-crypto/pixguard"
+
+[tool.setuptools.packages.find]
+include = ["pixguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "S603", "S310", "S112", "B905", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"examples/*" = ["S"]

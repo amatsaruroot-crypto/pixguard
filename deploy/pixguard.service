@@ -1,0 +1,22 @@
+# /etc/systemd/system/pixguard.service
+# sudo systemctl daemon-reload && sudo systemctl enable --now pixguard
+[Unit]
+Description=PixGuard - monitor de Pix adulterado
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pixguard
+WorkingDirectory=/opt/pixguard
+EnvironmentFile=/opt/pixguard/.env
+ExecStart=/opt/pixguard/.venv/bin/pixguard monitor -c /opt/pixguard/pixguard.yaml
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/pixguard
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
